@@ -1,0 +1,32 @@
+{
+  "name": "arlan-financas",
+  "version": "1.0.1",
+  "description": "Controle financeiro pessoal do Arlan",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.arlan.financas",
+    "productName": "Arlan Finanças",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "controle-financeiro.html", "package.json"],
+    "publish": [{ "provider": "github", "owner": "berlinmarruant-star", "repo": "arlan-financas" }],
+    "win": { "target": ["nsis"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Arlan Finanças"
+    }
+  }
+}
